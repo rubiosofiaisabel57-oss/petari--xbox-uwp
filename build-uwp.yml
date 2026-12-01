@@ -1,0 +1,20 @@
+name: Petari Xbox UWP Build
+
+on:
+workflow_dispatch:
+
+jobs:
+validate:
+runs-on: windows-latest
+
+steps:
+  - name: Descargar repositorio
+    uses: actions/checkout@v4
+
+  - name: Verificar estructura
+    shell: pwsh
+    run: |
+      Write-Host "Petari Xbox UWP"
+      Write-Host "Arquitectura objetivo: x64"
+      Write-Host "Backend objetivo: Direct3D 11"
+      Get-ChildItem -Force
