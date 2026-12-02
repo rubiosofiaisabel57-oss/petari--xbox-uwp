@@ -1,19 +1,26 @@
 name: Petari Xbox UWP Build
 
 on:
-  workflow_dispatch:
+workflow_dispatch:
 
 jobs:
-  validate:
-    runs-on: windows-latest
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+validate:
+runs-on: windows-latest
 
-      - name: Verificar estructura
-        shell: pwsh
-        run: |
-          Write-Host "Petari Xbox UWP"
-          Write-Host "Arquitectura objetivo: x64"
-          Write-Host "Backend: Direct3D 11"
-          Get-ChildItem -Force
+steps:
+  - name: Descargar repositorio
+    uses: actions/checkout@v4
+
+  - name: Instalar CMake
+    uses: lukka/get-cmake@latest
+
+  - name: Verificar compilador
+    shell: pwsh
+    run: |
+      cmake --version
+      cl.exe 2>&1
+
+  - name: Configurar prototipo Xbox UWP
+    shell: pwsh
+    run: |
+      cmake -S platform/xbox_uwp -B build/xbox-uwp -A x64
