@@ -1,25 +1,31 @@
 name: Petari Xbox UWP Build
 
 on:
-  workflow_dispatch:
+workflow_dispatch:
 
 jobs:
-  validate:
-    runs-on: windows-latest
-    steps:
-      - name: Descargar repositorio
-        uses: actions/checkout@v4
+validate:
+runs-on: windows-latest
 
-      - name: Instalar CMake
-        uses: lukka/get-cmake@latest
+steps:
+  - name: Descargar repositorio
+    uses: actions/checkout@v4
 
-      - name: Verificar compilador
-        shell: pwsh
-        run: |
-          cmake --version
-          cl.exe /?
+  - name: Instalar CMake
+    uses: lukka/get-cmake@latest
 
-      - name: Configurar prototipo Xbox UWP
-        shell: pwsh
-        run: |
-          cmake -S platform/xbox_uwp -B build/xbox-uwp -A x64
+  - name: Configurar Visual Studio
+    uses: ilammy/msvc-dev-cmd@v1
+    with:
+      arch: x64
+
+  - name: Verificar compilador
+    shell: pwsh
+    run: |
+      cmake --version
+      cl.exe /?
+
+  - name: Configurar prototipo Xbox UWP
+    shell: pwsh
+    run: |
+      cmake -S platform/xbox_uwp -B build/xbox-uwp -A x64
