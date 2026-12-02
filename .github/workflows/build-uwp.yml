@@ -6,7 +6,6 @@ on:
 jobs:
   validate:
     runs-on: windows-latest
-
     steps:
       - name: Descargar repositorio
         uses: actions/checkout@v4
@@ -16,13 +15,18 @@ jobs:
         with:
           arch: x64
 
-      - name: Verificar compilador
+      - name: Verificar herramientas
         shell: pwsh
         run: |
           cmake --version
           cl.exe /?
 
-      - name: Configurar prototipo Xbox UWP
+      - name: Configurar proyecto
         shell: pwsh
         run: |
           cmake -S platform/xbox_uwp -B build/xbox-uwp -A x64
+
+      - name: Compilar biblioteca
+        shell: pwsh
+        run: |
+          cmake --build build/xbox-uwp --config Release --parallel
